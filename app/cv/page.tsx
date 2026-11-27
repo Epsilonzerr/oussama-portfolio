@@ -59,9 +59,9 @@ export default function CVPage() {
 
         <SectionTitle>Education</SectionTitle>
         <section>
-          <h3>State Engineering Degree in Computer Engineering — ESIM</h3>
+          <h3>State Engineering Degree in Computer Engineering — IGA Casablanca</h3>
           <p><strong>October 2023 — July 2026 · Casablanca</strong></p>
-          <p>Specialization in Artificial Intelligence, Software Engineering and Information Systems. Final-year project: CallQualify.</p>
+          <p>Specialization in Software Development and Information Technology (DLTI). Final-year project: CallQualify.</p>
 
           <h3>DUT in Computer Engineering — EST</h3>
           <p><strong>September 2021 — June 2023 · Casablanca</strong></p>
