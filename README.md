@@ -1,23 +1,27 @@
-# Oussama Moustarzik — Portfolio
+# Oussama Moustarzik — AI Engineer
 
-Modern dark portfolio for a Software & AI Engineer.
+Bilingual portfolio built with Next.js App Router, React and TypeScript. The English version is at `/` and the French version at `/fr`. Both pages are statically generated with localized metadata, canonical URLs and alternate-language links. The previous `/cv` route redirects to the résumé section.
 
-## Run locally
+## Local development
 
-```bash
-npm install
+```sh
+npm ci
 npm run dev
 ```
 
-Open http://localhost:3000.
+## Verification
 
-## Before deployment
+```sh
+npm run build
+npm test
+npx playwright install chromium
+npm run test:e2e
+```
 
-1. Add your professional email in `components/Portfolio.tsx` (`mailto:`).
-2. Add your LinkedIn URL.
-3. Put your CV in `public/` and add a download button if desired.
-4. Replace or enrich project links in `data/portfolio.ts`.
+The end-to-end checks cover both languages, three viewport sizes, PDF responses, keyboard interaction, metadata, page errors and automated WCAG A/AA checks. To use an existing Chromium installation, set `CHROMIUM_PATH` to its executable.
 
-## Suggested deployment
+## Content
 
-Deploy directly to Vercel after pushing the folder to GitHub or GitLab.
+Localized copy lives in `data/portfolio.ts`. Original December 2026 CVs live in `public/cv/`. The CallQualify diagram is conceptual; no confidential data or code is included.
+
+This redesign is intended for branch preview and review before merging into the production branch.
