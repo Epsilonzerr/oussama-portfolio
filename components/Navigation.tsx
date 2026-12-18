@@ -8,7 +8,7 @@ export function Navigation({
 }: {
   locale: Locale;
   slug?: string;
-  section?: "projects" | "lab";
+  section?: "projects" | "lab" | "profile";
 }) {
   const c = copy[locale],
     fr = locale === "fr",
