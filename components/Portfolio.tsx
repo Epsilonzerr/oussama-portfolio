@@ -1,6 +1,7 @@
 import Image from "next/image";
 import {
   MessagesSquare,
+  IdCard,
   ArrowUpRight,
   ArrowDown,
   Play,
@@ -17,6 +18,7 @@ import { LabLinks } from "./Lab";
 import { Find } from "./Find";
 import { Scoring } from "./Scoring";
 import { studyPath, studies } from "@/data/studies";
+import { briefPath } from "@/data/briefs";
 import { pathFor } from "@/data/lab";
 function Tags({ items }: { items: string[] }) {
   return (
@@ -102,6 +104,13 @@ export default function Portfolio({ locale }: { locale: Locale }) {
                 <a className="button secondary" href="#cv">
                   {c.cvButton}
                   <ArrowUpRight size={17} aria-hidden="true" />
+                </a>
+                <a
+                  className="button secondary brief-link"
+                  href={briefPath(locale, "ai")}
+                >
+                  <IdCard size={17} aria-hidden />
+                  {fr ? "Profil en bref" : "Quick profile"}
                 </a>
               </div>
               <div className="social">
