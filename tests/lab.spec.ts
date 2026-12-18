@@ -11,6 +11,12 @@ for (const prefix of ["", "/fr"]) {
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
     await page.locator(".node button").nth(2).click();
     await expect(page.locator(".node-info")).toContainText("PostgreSQL");
+    await page
+      .locator(".finder .choices")
+      .first()
+      .locator("button")
+      .nth(1)
+      .click();
     await page.locator(".search input").fill("GraphRAG");
     await expect(page.locator(".entry").first()).toContainText("CodeMentor");
     await page.locator(".search input").fill("zzzz");

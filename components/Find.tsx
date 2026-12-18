@@ -1,4 +1,5 @@
 "use client";
+import { Assistant } from "./Assistant";
 import { useState } from "react";
 import { Search, ArrowUpRight } from "lucide-react";
 type Entry = { title: string; text: string; url: string; keys?: string };
@@ -28,8 +29,8 @@ export function Find({
   cv: string;
 }) {
   const [query, set] = useState("");
-  const [job, changeJob] = useState(""),
-    [compare, toggle] = useState(false);
+  const [job, changeJob] = useState("");
+  const [mode, toggle] = useState<"ask" | "search" | "job">("ask");
   const normalize = (s: string) =>
     s
       .toLowerCase()
@@ -71,27 +72,36 @@ export function Find({
     <section className="finder wrap" id="ask">
       <div>
         <p className="kicker">
-          {fr ? "Recherche dans mon parcours" : "Search my background"}
+          {fr ? "Espace recrutement" : "Recruiter tools"}
         </p>
         <h2>
           {fr ? "Une question sur mon profil ?" : "Curious about my work?"}
         </h2>
         <p>
           {fr
-            ? "Recherche locale par mots-clés dans mes projets, mes expériences et ma formation."
-            : "Local keyword search across my projects, experience and education."}
+            ? "Interrogez mon parcours, retrouvez un projet ou comparez les compétences d’une offre à mon profil."
+            : "Ask about my background, find a project or compare a job description with my skills."}
         </p>
       </div>
       <div>
         <div className="choices">
-          <button aria-pressed={!compare} onClick={() => toggle(false)}>
+          <button aria-pressed={mode === "ask"} onClick={() => toggle("ask")}>
+            Assistant
+          </button>
+          <button
+            aria-pressed={mode === "search"}
+            onClick={() => toggle("search")}
+          >
             {fr ? "Rechercher" : "Search"}
           </button>
-          <button aria-pressed={compare} onClick={() => toggle(true)}>
+          <button aria-pressed={mode === "job"} onClick={() => toggle("job")}>
             {fr ? "Comparer une offre" : "Compare a job"}
           </button>
         </div>
-        {compare ? (
+        <div hidden={mode !== "ask"}>
+          <Assistant fr={fr} docs={docs} />
+        </div>
+        {mode === "job" ? (
           <>
             <label>
               {fr
@@ -127,54 +137,58 @@ export function Find({
             </div>
           </>
         ) : (
-          <>
-            <label className="search">
-              <Search size={20} aria-hidden />
-              <input
-                type="search"
-                maxLength={180}
-                value={query}
-                onChange={(e) => set(e.target.value)}
-                aria-label={fr ? "Rechercher dans le profil" : "Search profile"}
-                placeholder={
-                  fr
-                    ? "Ex. Comment évalues-tu les prompts ?"
-                    : "How do you evaluate prompts?"
-                }
-              />
-            </label>
-            <div className="choices">
-              {[
-                "RAG",
-                "GitLab",
-                "Clementia",
-                fr ? "Formation" : "Education",
-              ].map((x) => (
-                <button key={x} onClick={() => set(x)}>
-                  {x}
-                </button>
-              ))}
-            </div>
-            <div aria-live="polite">
-              {query.trim() &&
-                (results.length ? (
-                  results.map(({ doc }) => (
-                    <a key={doc.title} className="entry" href={doc.url}>
-                      <strong>
-                        {doc.title} <ArrowUpRight size={14} aria-hidden />
-                      </strong>
-                      <p>{doc.text}</p>
-                    </a>
-                  ))
-                ) : (
-                  <p>
-                    {fr
-                      ? "Aucun extrait trouvé. Essayez un autre terme ou consultez le CV."
-                      : "No matching excerpts. Try another keyword or check the résumé."}
-                  </p>
+          mode === "search" && (
+            <>
+              <label className="search">
+                <Search size={20} aria-hidden />
+                <input
+                  type="search"
+                  maxLength={180}
+                  value={query}
+                  onChange={(e) => set(e.target.value)}
+                  aria-label={
+                    fr ? "Rechercher dans le profil" : "Search profile"
+                  }
+                  placeholder={
+                    fr
+                      ? "Ex. Comment évalues-tu les prompts ?"
+                      : "How do you evaluate prompts?"
+                  }
+                />
+              </label>
+              <div className="choices">
+                {[
+                  "RAG",
+                  "GitLab",
+                  "Clementia",
+                  fr ? "Formation" : "Education",
+                ].map((x) => (
+                  <button key={x} onClick={() => set(x)}>
+                    {x}
+                  </button>
                 ))}
-            </div>
-          </>
+              </div>
+              <div aria-live="polite">
+                {query.trim() &&
+                  (results.length ? (
+                    results.map(({ doc }) => (
+                      <a key={doc.title} className="entry" href={doc.url}>
+                        <strong>
+                          {doc.title} <ArrowUpRight size={14} aria-hidden />
+                        </strong>
+                        <p>{doc.text}</p>
+                      </a>
+                    ))
+                  ) : (
+                    <p>
+                      {fr
+                        ? "Aucun extrait trouvé. Essayez un autre terme ou consultez le CV."
+                        : "No matching excerpts. Try another keyword or check the résumé."}
+                    </p>
+                  ))}
+              </div>
+            </>
+          )
         )}
         <a className="project-link" href={cv}>
           {fr ? "Consulter le CV original" : "Read the original résumé"}{" "}

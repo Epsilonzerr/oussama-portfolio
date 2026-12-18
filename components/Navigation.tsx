@@ -4,16 +4,18 @@ import { Theme } from "./Theme";
 export function Navigation({
   locale,
   slug,
+  section = "lab",
 }: {
   locale: Locale;
   slug?: string;
+  section?: "projects" | "lab";
 }) {
   const c = copy[locale],
     fr = locale === "fr",
     home = fr ? "/fr" : "/",
-    sub = slug ? "/lab/" + slug : "";
-  const destinations = ["work", "lab", "experience", "expertise", "contact"];
-  const names = [c.nav[0], "Lab", ...c.nav.slice(1)];
+    sub = slug ? "/" + section + "/" + slug : "";
+  const destinations = ["work", "lab", "experience", "ask", "contact"];
+  const names = [c.nav[0], "Lab", c.nav[1], "Assistant", c.nav[3]];
   return (
     <>
       <a className="skip" href="#main">

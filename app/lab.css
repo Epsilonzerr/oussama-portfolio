@@ -812,3 +812,206 @@ input::placeholder {
     margin-top: 24px;
   }
 }
+.study {
+  max-width: 1060px;
+  padding-block: 42px 90px;
+}
+.study article header {
+  max-width: 850px;
+  padding-block: 56px 38px;
+}
+.study h1 {
+  font-size: clamp(36px, 5.5vw, 72px);
+  line-height: 1.06;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+.study header .role {
+  font-weight: 700;
+  color: var(--accent);
+  margin-block: 20px 12px;
+}
+.study header p:last-child {
+  font-size: clamp(17px, 2vw, 21px);
+}
+.study-body {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: clamp(24px, 5vw, 76px);
+  align-items: start;
+}
+.study-body section {
+  border-top: 1px solid var(--line);
+  padding-block: 28px;
+}
+.study h2 {
+  font-size: clamp(22px, 3vw, 28px);
+  letter-spacing: -0.025em;
+  margin-bottom: 14px;
+}
+.study-body aside,
+.assistant {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: clamp(16px, 2.3vw, 28px);
+}
+.study-body aside {
+  position: sticky;
+  top: 112px;
+}
+.study-body aside .button {
+  margin-top: 20px;
+}
+.study footer {
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  margin-top: 42px;
+}
+.study .pipeline {
+  margin-top: 24px;
+}
+.study .pipeline .node-info {
+  min-height: auto;
+}
+.chat-heading,
+.chat-heading button,
+.chat-heading strong,
+.assistant form,
+.answer a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.chat-heading {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.chat-heading button {
+  font-size: 13px;
+  color: var(--accent);
+}
+.chat-heading strong svg {
+  color: var(--accent);
+}
+.assistant .local-info {
+  font-size: 13px;
+}
+.chat-log {
+  max-height: 390px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  padding-inline: 6px;
+  scrollbar-width: thin;
+}
+.assistant .question {
+  background: var(--panel);
+  padding: 10px 14px;
+  color: var(--ink);
+  border-radius: 12px 12px 0 12px;
+  margin-left: auto;
+  max-width: 90%;
+  width: fit-content;
+}
+.answer {
+  padding-left: 12px;
+  border-left: 2px solid var(--accent);
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+.answer a {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 8px;
+  width: fit-content;
+  max-width: 100%;
+}
+.assistant .choices button {
+  min-height: 36px;
+  font-size: 13px;
+  padding: 8px 12px;
+  text-align: start;
+}
+.assistant form {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  padding: 6px;
+}
+.assistant form input {
+  border: 0;
+  flex: 1;
+  padding: 9px 10px;
+  background: none;
+  min-width: 0;
+  width: 100%;
+}
+.assistant form button {
+  border-radius: 7px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.assistant button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+@media (max-width: 760px) {
+  .study-body {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .study article header {
+    padding-block: 32px;
+  }
+  .study-body aside {
+    position: static;
+  }
+  .study {
+    padding-block: 26px 40px;
+  }
+  .finder > div > .choices:first-child button {
+    flex-grow: 1;
+  }
+  .finder > div > .choices:first-child {
+    gap: 5px;
+  }
+  .hero .social {
+    row-gap: 15px;
+  }
+  .assistant form input {
+    padding: 7px 4px;
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise {
+    from {
+      transform: translateY(9px);
+    }
+    to {
+      transform: none;
+    }
+  }
+  .hero-copy,
+  .study header,
+  .lab-page h1,
+  .answer,
+  .node-info p {
+    animation: rise 0.36s ease-out;
+  }
+  @supports (animation-timeline: view()) {
+    .lab-grid a,
+    .timeline article,
+    .project-grid article {
+      animation: rise both linear;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import { studies, studyPath } from "@/data/studies";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
@@ -96,6 +97,12 @@ export function Lab({ locale, slug }: { locale: Locale; slug: string }) {
         <div className="playground">
           <Experiment fr={fr} slug={d.slug} />
         </div>
+        {studies.some((s) => s.slug === slug) && (
+          <a className="project-link" href={studyPath(locale, slug)}>
+            {fr ? "Lire l’étude de cas" : "Read the case study"} · {d.name}
+            <ArrowUpRight size={16} aria-hidden />
+          </a>
+        )}
         <nav
           className="choices"
           aria-label={fr ? "Autres démos" : "Other demos"}

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import {
-  Search as SearchIcon,
+  MessagesSquare,
   ArrowUpRight,
   ArrowDown,
   Play,
@@ -16,6 +16,7 @@ import { Architecture } from "./Architecture";
 import { LabLinks } from "./Lab";
 import { Find } from "./Find";
 import { Scoring } from "./Scoring";
+import { studyPath, studies } from "@/data/studies";
 import { pathFor } from "@/data/lab";
 function Tags({ items }: { items: string[] }) {
   return (
@@ -38,14 +39,16 @@ export default function Portfolio({ locale }: { locale: Locale }) {
     ...c.decisions.map(([title, text]) => ({
       title,
       text,
-      url: "#work",
+      url: studyPath(locale, "callqualify"),
       keys: "CallQualify " + (title.includes("RAG") ? "LLM SQL" : ""),
     })),
     ...c.projects.map((p) => ({
       title: p.name,
       text: p.description + " " + p.detail,
       keys: p.tags.join(" "),
-      url: "#" + p.name.replaceAll(" ", "-"),
+      url: studies.some((s) => s.name === p.name)
+        ? studyPath(locale, demos[p.name])
+        : "#" + p.name.replaceAll(" ", "-"),
     })),
     ...c.experience.map((e) => ({
       title: e.company,
@@ -112,8 +115,8 @@ export default function Portfolio({ locale }: { locale: Locale }) {
                   <Mail size={17} aria-hidden="true" /> Email
                 </a>
                 <a href="#ask">
-                  <SearchIcon size={17} aria-hidden />
-                  {fr ? "Mon profil" : "Search profile"}
+                  <MessagesSquare size={17} aria-hidden />
+                  {fr ? "Poser une question" : "Ask a question"}
                 </a>
               </div>
             </div>
@@ -191,12 +194,19 @@ export default function Portfolio({ locale }: { locale: Locale }) {
                 <h4>{c.featuredSubtitle}</h4>
                 <p>{c.featuredIntro}</p>
                 <Tags items={callStack} />
+                <a
+                  className="project-link"
+                  href={studyPath(locale, "callqualify")}
+                >
+                  {fr ? "Lire l’étude de cas" : "Read the case study"}
+                  <ArrowUpRight size={16} aria-hidden />
+                </a>
               </div>
               <Architecture fr={fr} />
             </div>
             <details className="case" open>
               <summary>
-                {c.designLabel}
+                {fr ? "Décisions techniques" : "Engineering decisions"}
                 <ChevronDown size={18} aria-hidden="true" />
               </summary>
               <div className="case-body">
@@ -230,6 +240,15 @@ export default function Portfolio({ locale }: { locale: Locale }) {
                 <p>{p.description}</p>
                 <p className="detail">{p.detail}</p>
                 <Tags items={p.tags} />
+                {studies.some((s) => s.name === p.name) && (
+                  <a
+                    className="project-link"
+                    href={studyPath(locale, demos[p.name])}
+                  >
+                    {fr ? "Étude de cas" : "Case study"}
+                    <ArrowUpRight size={16} aria-hidden />
+                  </a>
+                )}
                 {demos[p.name] && (
                   <a
                     className="project-link"
